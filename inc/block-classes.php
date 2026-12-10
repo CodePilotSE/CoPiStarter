@@ -22,26 +22,26 @@ function block_element_color($color_support, $color, $element, $classes) {
 function cs_block_class( $block , $classes = [] ) {
 
   // Alignment
-  if($block['supports']['align'] && !empty($block['align'])) {
+  if(!empty($block['supports']['align']) && !empty($block['align'])) {
     $classes[] = 'align' . $block['align'];
   }
-  if ($block['supports']['alignContent'] && !empty($block['align_content'])) {
+  if (!empty($block['supports']['alignContent']) && !empty($block['align_content'])) {
     $classes[] = 'has-align-content';
     $classes[] = 'has-align-content-' . $block['align_content'];
   }
-  if ($block['supports']['alignText'] && !empty($block['align_text'])) {
+  if (!empty($block['supports']['alignText']) && !empty($block['align_text'])) {
     $classes[] = 'has-text-align';
     $classes[] = 'has-text-align-' . $block['align_text'];
   }
 
   // Colors
-  if($block['supports']['color']):
+  if(!empty($block['supports']['color'])):
     $color_support = $block['supports']['color'];
-    if($color_support['background'] && !empty($block['backgroundColor'])) {
+    if(!empty($color_support['background']) && !empty($block['backgroundColor'])) {
       $classes[] = 'has-background';
       $classes[] = 'has-' . $block['backgroundColor'] . '-background-color';
     }
-    if($color_support['text'] && !empty($block['textColor'])) {
+    if(!empty($color_support['text']) && !empty($block['textColor'])) {
       $classes[] = 'has-text-color';
       $classes[] = 'has-' . $block['textColor'] . '-color';
     }
@@ -49,7 +49,7 @@ function cs_block_class( $block , $classes = [] ) {
       $classes[] = 'has-background';
       // Add the specific gradient to the block with a style attribute
     }
-    if($color_support['link'] && !empty($block['linkColor'])) {
+    if(!empty($color_support['link']) && !empty($block['linkColor'])) {
       $classes[] = 'has-link-color';
       $classes[] = 'has-' . $block['linkColor'] . '-link-color';
     }
